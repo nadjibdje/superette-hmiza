@@ -1,0 +1,22 @@
+@keyframes bob{50%{transform:translateY(-1.2%)}}
+@keyframes walk{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3%) rotate(2deg)}}
+@keyframes swing{to{transform:rotate(-35deg)}}
+@keyframes hop{50%{transform:translateX(-50%) translateY(-25%)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes talk{50%{transform:scaleY(.35)}}
+@keyframes gesture{50%{transform:rotate(-32deg)}}
+@keyframes bump{50%{transform:translateY(-22%)}}
+@keyframes wig{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+@keyframes shake{25%{transform:translateX(-52%) rotate(-6deg)}75%{transform:translateX(-48%) rotate(6deg)}}
+@keyframes pop{from{transform:translate(-50%,-50%) scale(2.4) rotate(-12deg);opacity:0}to{transform:translate(-50%,-50%) scale(1) rotate(-6deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){.rig,.eye,.m-talk,.arm-r,.arm-l,.npc.todo::before{animation:none!important}}
+@keyframes shk{0%,100%{transform:none}15%{transform:translate(calc(var(--k)*1px),calc(var(--k)*-.6px)) rotate(.35deg)}30%{transform:translate(calc(var(--k)*-1px),calc(var(--k)*.8px)) rotate(-.35deg)}45%{transform:translate(calc(var(--k)*.8px),calc(var(--k)*.6px))}60%{transform:translate(calc(var(--k)*-.7px),calc(var(--k)*-.5px)) rotate(.2deg)}80%{transform:translate(calc(var(--k)*.3px),calc(var(--k)*.2px))}}
+@keyframes pump{50%{transform:translateY(-10%)}}
+@keyframes candy{0%{top:-3cqw;opacity:1}100%{top:2.4cqw;opacity:0}}
+@keyframes dropin{from{top:-6cqw}60%{top:15cqw}to{top:13cqw}}
+@keyframes shake2{25%{transform:translateX(-.8cqw) rotate(-5deg)}75%{transform:translateX(.8cqw) rotate(5deg)}}
+@keyframes flick{0%{transform:rotate(0)}40%{transform:rotate(-34deg)}100%{transform:rotate(0)}}
+@keyframes toss{0%{bottom:11cqw}40%{bottom:20cqw}100%{bottom:11cqw}}
+@keyframes spin0{to{transform:rotateX(1800deg)}}
+@keyframes spin1{to{transform:rotateX(1980deg)}}
+@media (prefers-reduced-motion:reduce){#game.shk{animation:none}}

@@ -1,0 +1,20 @@
+:root{--lamp:#ffd77a;--ink:#1d1a1a;--paper:#fff3d6;--ui:"Trebuchet MS","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:grid;place-items:center;background:#0b0a09;color:var(--paper);font-family:var(--ui)}
+[hidden]{display:none!important}
+#game{position:relative;width:min(100vw,calc(100vh*16/9));aspect-ratio:16/9;overflow:hidden;container-type:size;background:#9fd3ee;touch-action:manipulation}
+#world{position:absolute;left:0;top:0;height:100%;width:650cqw;will-change:transform}
+#hud{position:absolute;top:1.2cqw;left:1.2cqw;z-index:60;display:flex;gap:1cqw;align-items:center;padding:.6cqw 1.2cqw;border-radius:1cqw;background:rgba(29,26,26,.85);font-size:1.3cqw}
+#hud b{color:var(--lamp)}
+.dots{display:flex;gap:.4cqw}
+.dots i{width:1.1cqw;height:1.1cqw;border-radius:50%;border:.2cqw solid var(--paper);background:transparent}
+.dots i.on{background:var(--lamp);border-color:var(--lamp)}
+#next{position:absolute;top:1.2cqw;right:1.2cqw;z-index:60;padding:.6cqw 1.4cqw;border-radius:2cqw;background:rgba(29,26,26,.85);font-size:1.3cqw}
+#pad{position:absolute;left:1.2cqw;bottom:1.2cqw;z-index:60;display:flex;gap:1cqw}
+#pad button{width:5cqw;height:5cqw;border:.2cqw solid var(--ink);border-radius:50%;background:rgba(255,243,214,.85);font-size:2cqw;cursor:pointer;touch-action:none}
+#title,#final{position:absolute;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5cqw;padding:6cqw;text-align:center;background:rgba(18,26,40,.88)}
+#title h1,#final h2{margin:0;font-size:4.6cqw;color:var(--lamp)}
+#title p,#final p{max-width:50cqw;margin:0;font-size:1.8cqw}
+#final ul{list-style:none;margin:0;padding:0;columns:2;gap:3cqw;font-size:1.4cqw;text-align:left}
+#title button,#final button{padding:1cqw 2.6cqw;font:inherit;font-size:2cqw;border:.25cqw solid var(--ink);border-radius:1.2cqw;background:var(--lamp);color:var(--ink);cursor:pointer}

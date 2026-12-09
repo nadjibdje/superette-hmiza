@@ -1,0 +1,116 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>La Supérette de Hmiza · présentation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap">
+<style>
+/* Comic-book skin over the same deck engine: horizontal snap track, dock, notes, progress bar, staggered reveals. */
+:root{--ink:#111;--paper:#fffdf3;--y:#ffd21f;--r:#e8261e;--c:#e8261e;--h:"Bangers","Impact","Arial Black",sans-serif;--b:"Comic Neue","Comic Sans MS","Chalkboard SE",sans-serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{margin:0;height:100%;overflow:hidden}*{box-sizing:border-box}button{font:inherit;color:inherit}
+body{background:var(--c);color:var(--ink);font:700 16px/1.35 var(--b);transition:background-color .7s}
+/* Background: sunburst + halftone, recoloured per slide, rotating with the scroll. */
+#bg{position:fixed;inset:-60vmax;background:repeating-conic-gradient(from 0deg,rgba(0,0,0,.13) 0 5deg,rgba(255,255,255,.07) 5deg 10deg);will-change:transform}
+#dots{position:fixed;inset:0;background:radial-gradient(rgba(255,255,255,.32) 22%,transparent 24%) 0 0/14px 14px;-webkit-mask:radial-gradient(circle at 50% 50%,transparent 30%,#000 85%);mask:radial-gradient(circle at 50% 50%,transparent 30%,#000 85%);pointer-events:none}
+.o{position:fixed;z-index:1;pointer-events:none;transition:transform .6s;filter:drop-shadow(.35vmin .35vmin 0 var(--ink))}
+#tr{position:fixed;inset:0;z-index:2;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#tr::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top,0px)) 16px calc(5.2rem + env(safe-area-inset-bottom,0px));font-size:clamp(13px,min(1.2vw,2.15vh),22px)}
+/* A slide = one comic panel. */
+.p{position:relative;width:min(100%,72em);max-height:100%;display:flex;flex-direction:column;gap:1em;padding:1.8em 2.2em;overflow-y:auto;background:var(--paper);border:.3em solid var(--ink);border-radius:.5em;box-shadow:.7em .7em 0 var(--ink);transform:rotate(var(--tilt,-.5deg))}
+.s:nth-child(even) .p{--tilt:.5deg}
+.p>*{opacity:0;transform:scale(.85) rotate(-2deg)}.on .p>*{animation:pop .5s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i)*80ms)}
+@keyframes pop{to{opacity:1;transform:none}}
+.e{align-self:flex-start;padding:.35em .9em;background:var(--y);border:.18em solid var(--ink);box-shadow:.25em .25em 0 var(--ink);font:400 1em/1 var(--h);letter-spacing:.08em;text-transform:uppercase}
+h2{margin:0;font:400 2.5em/1.05 var(--h);letter-spacing:.02em;color:var(--ink)}h2 b{font-weight:400;color:var(--c);-webkit-text-stroke:.03em var(--ink);text-shadow:.08em .08em 0 var(--ink)}
+ul{margin:0;padding:0;list-style:none;display:grid;gap:.7em;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr))}
+li{position:relative;padding:.7em 1em .7em 2.3em;background:#fff;border:.18em solid var(--ink);border-radius:.4em;box-shadow:.25em .25em 0 var(--ink);font-weight:700}
+li::before{content:"★";position:absolute;left:.6em;top:.55em;color:var(--y);-webkit-text-stroke:.06em var(--ink);font-size:1.2em}
+li b,.dt b,td b{font-weight:700}
+.pl{display:flex;flex-wrap:wrap;gap:.5em}.pl span{padding:.3em .9em;border:.16em solid var(--ink);border-radius:99px;background:#fff;font-size:.9em;box-shadow:.18em .18em 0 var(--ink)}
+.pl span:nth-child(4n+1){background:#ffe66b}.pl span:nth-child(4n+2){background:#8ee3ff}.pl span:nth-child(4n+3){background:#b5f08a}.pl span:nth-child(4n+4){background:#ffb3d6}
+.fl{display:flex;flex-wrap:wrap;align-items:center;gap:.5em}.fl span{padding:.55em .9em;background:#fff;border:.18em solid var(--ink);border-radius:.4em;box-shadow:.22em .22em 0 var(--ink)}
+.fl em{font:400 1.6em/1 var(--h);color:var(--r);-webkit-text-stroke:.04em var(--ink);font-style:normal}
+.y{display:grid;gap:1em;grid-template-columns:minmax(10em,.75fr) 1.6fr;align-items:start}@media(max-width:640px){.y{grid-template-columns:1fr}}
+.tb{display:flex;flex-direction:column;gap:.45em}.tb button{appearance:none;cursor:pointer;text-align:left;padding:.55em 1em;background:#fff;border:.18em solid var(--ink);border-radius:.4em;box-shadow:.22em .22em 0 var(--ink);font:400 1.15em/1.1 var(--h);letter-spacing:.04em;transition:transform .15s,background .2s}
+.tb button:hover{transform:translate(-.1em,-.1em) rotate(-1deg)}.tb .on{background:var(--y);transform:translateX(.4em) rotate(-1deg)}
+/* Detail pane = speech bubble. */
+.dt>div{position:relative;padding:1.1em 1.4em;background:#fff;border:.2em solid var(--ink);border-radius:1.4em;box-shadow:.3em .3em 0 var(--ink);min-height:7em;font-weight:700;animation:pop .35s both}
+.dt>div::before{content:"";position:absolute;left:-1.25em;top:1.3em;border:.7em solid transparent;border-right:1.1em solid var(--ink)}
+.dt>div::after{content:"";position:absolute;left:-.82em;top:1.48em;border:.52em solid transparent;border-right:.82em solid #fff}
+.dt [hidden]{display:none}
+/* Checklist: stars light up one after the other. */
+.ch{display:grid;gap:.6em;grid-template-columns:repeat(auto-fit,minmax(min(100%,10em),1fr));counter-reset:s}
+.ch>div{counter-increment:s;position:relative;padding:1em;background:#fff;border:.18em solid var(--ink);border-radius:.4em;box-shadow:.22em .22em 0 var(--ink);min-height:6em;font-weight:700}
+.ch>div::before{content:counter(s,decimal-leading-zero);display:block;margin-bottom:.3em;font:400 1.3em/1 var(--h);color:var(--c);-webkit-text-stroke:.03em var(--ink)}
+.ch i{position:absolute;top:.6em;right:.7em;font-style:normal;font-size:1.4em;color:#fff;-webkit-text-stroke:.06em var(--ink)}.ch i::before{content:"★"}
+.on .ch i{animation:sl .4s both;animation-delay:calc(var(--k)*.35s + .6s)}@keyframes sl{50%{transform:scale(1.7) rotate(20deg)}to{color:var(--y);transform:none}}
+/* Bars: thick outlined bars with a halftone fill. */
+.bs{display:grid;gap:.75em}.bs>div{display:grid;grid-template-columns:12em 1fr;gap:.2em .9em;align-items:center}
+.bs code{font:400 1.1em var(--h);letter-spacing:.04em}
+.bs i{height:1.3em;width:0;border:.18em solid var(--ink);border-radius:.3em;background:radial-gradient(rgba(255,255,255,.45) 25%,transparent 27%) 0 0/.5em .5em,var(--c);box-shadow:.18em .18em 0 var(--ink);transition:width 1.1s cubic-bezier(.3,1.3,.5,1) .4s}.on .bs i{width:var(--w)}
+.bs small{grid-column:2;font-weight:400;font-size:.88em}
+.tw{overflow-x:auto;border:.2em solid var(--ink);border-radius:.4em;box-shadow:.3em .3em 0 var(--ink);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:26em;font-size:.92em}th,td{padding:.5em .9em;text-align:left;vertical-align:top;font-weight:700}
+th{font:400 1.05em var(--h);letter-spacing:.06em;background:var(--y);border-bottom:.18em solid var(--ink)}td:first-child{font-weight:700}tr+tr td{border-top:.1em dashed rgba(0,0,0,.35)}
+tr:nth-child(odd) td{background:#fff8d9}
+pre{margin:0;padding:1em 1.2em;background:#1b1b1b;color:#ffe66b;border:.2em solid var(--ink);border-radius:.4em;box-shadow:.3em .3em 0 var(--c);overflow-x:auto;font:.86em/1.55 ui-monospace,Consolas,monospace}
+pre u{text-decoration:none;color:#8ee3ff}
+/* Speaker notes = thought bubble. */
+.nt{display:none;padding:.9em 1.2em;background:#e6f9ff;border:.18em dashed var(--ink);border-radius:1.2em;font-weight:400;font-size:.92em}.nt::before{content:"Notes · ";font:400 1.05em var(--h);letter-spacing:.06em;color:var(--r)}body.n .nt{display:block}
+
+/* Title slide: KAPOW burst behind the name of the game. */
+.t .p{align-items:center;text-align:center;padding:2.4em 2.2em}
+.burst{position:relative;width:min(100%,52em);padding:3.6em 4em;display:grid;place-items:center}
+.burst svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.t h1{position:relative;margin:0;font:400 4.6em/.95 var(--h);letter-spacing:.03em;color:var(--y);-webkit-text-stroke:.045em var(--ink);text-shadow:.07em .07em 0 var(--ink);transform:rotate(-3deg)}
+.t h1 span{display:block;margin-top:.45em;font:700 .3em/1.25 var(--b);letter-spacing:0;color:var(--ink);-webkit-text-stroke:0;text-shadow:none;transform:rotate(2deg);background:#fff;border:.12em solid var(--ink);padding:.3em .8em;box-shadow:.15em .15em 0 var(--ink)}
+.names{display:flex;flex-wrap:wrap;justify-content:center;gap:.7em}.names span{padding:.45em 1.1em;background:#fff;border:.2em solid var(--ink);box-shadow:.25em .25em 0 var(--ink);font:400 1.25em/1 var(--h);letter-spacing:.05em}
+.names span:nth-child(1){background:#8ee3ff;transform:rotate(-2deg)}.names span:nth-child(2){background:#b5f08a;transform:rotate(1.5deg)}.names span:nth-child(3){background:#ffb3d6;transform:rotate(-1deg)}
+/* Dock and progress bar. */
+.dk{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:.25rem;padding:.3rem;background:var(--y);border:3px solid var(--ink);border-radius:99px;box-shadow:4px 4px 0 var(--ink);z-index:5}
+.dk button{border:0;background:transparent;min-width:2.6rem;height:2.6rem;padding:0 .7rem;border-radius:99px;font:400 1.15rem var(--h);letter-spacing:.05em;cursor:pointer}.dk button:hover{background:rgba(0,0,0,.12)}.dk button:disabled{opacity:.3}.dk [aria-pressed=true]{background:var(--ink);color:var(--y)}
+#ct{font:400 1.15rem var(--h);letter-spacing:.06em;min-width:4.6rem;text-align:center}
+#pg{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:8px;width:100%;transform-origin:left;transform:scaleX(0);background:var(--y);border-bottom:3px solid var(--ink);z-index:6}
+@media(prefers-reduced-motion:reduce){.p>*{opacity:1;transform:none;animation:none!important}.bs i{width:var(--w);transition:none}#bg,.o{transition:none}}
+</style></head><body>
+<div id="bg"></div><div id="dots"></div>
+<div class="o" id="o1" style="width:26vmin;left:-4vmin;bottom:-3vmin"></div><div class="o" id="o2" style="width:11vmin;right:6vmin;top:5vmin"></div>
+<div class="o" id="o3" style="width:9vmin;left:5vmin;top:8vmin"></div><div class="o" id="o4" style="width:7vmin;right:12vmin;bottom:12vmin"></div>
+<i id="pg"></i><main id="tr"></main>
+<nav class="dk"><button id="pv" aria-label="Précédente">‹</button><span id="ct">01 / 07</span><button id="nx" aria-label="Suivante">›</button><button id="nb" aria-pressed="false" title="Notes orales (N)">Notes</button></nav>
+<script>
+// [eyebrow, title, blocks, speaker note, source]. Block types: l list, p pills, f flow, y tabs, c checklist, b bars, t table, k code.
+var D=[
+['I · Le projet','Apprendre la théorie des jeux… en faisant ses courses',[['l',['<b>Pour qui</b> : des enfants de 6 ans, qui découvrent le jeu sans lire de règles','<b>Quoi</b> : une supérette où chaque client propose un petit jeu à deux','<b>Pourquoi</b> : apprendre à réfléchir avant de choisir quand on n’est pas tout seul','<b>Comment</b> : on joue d’abord, on comprend ensuite, sans aucune formule']],['p',['Jeu web, dans le navigateur','9 personnages','9 notions de théorie des jeux','Aucune installation']]],'La théorie des jeux décrit des situations qu’un enfant vit déjà tous les jours : partager, attendre son tour, deviner ce que l’autre va faire.','—'],
+['II · Le parcours','Une visite du trottoir jusqu’à la caisse',[['f',['La rue : la caméra suit le héros','Les portes s’ouvrent','Rencontre d’un client','Dialogue et questions','Mini-jeu animé','Leçon en mots simples','Récapitulatif final']],['p',['Se déplacer : ← → ou toucher le sol','Un « ! » montre qui attend de jouer','Rejouer = s’entraîner']]],'Chaque rencontre suit le même rythme, facile à comprendre pour un enfant : on parle, on joue, on retient une idée.','js/ui/intro.js · js/ui/world.js'],
+['III · Les personnages','Neuf clients, neuf jeux, neuf idées',[['t',[['Personnage','Mini-jeu','Notion'],['Noé, le petit garçon','Pierre, feuille, ciseaux','Jeu à somme nulle'],['Lina, la fillette','Le bonbon caché dans une main','Stratégie pure'],['Mme Odile, la voisine','Partager dix pommes','Optimum de Pareto'],['Karim, l’employé','Trois allées et un chariot','Point selle'],['Marc, un client','Le dernier paquet de biscuits','Équilibre de Nash'],['Hugo, le pâtissier','Choisir la même tarte','Dominance de Pareto'],['Yanis, le livreur','Une seule place au quai','Dilemme du prisonnier'],['M. Roche, le gardien','La voiture mal garée','Stratégie mixte'],['Sonia, la caissière','Pile ou face','Le hasard']]]],'Chaque personnage incarne une notion. L’enfant ne voit jamais le mot savant pendant le jeu : il est écrit en petit, à la fin, pour les parents.','js/npc/npcData.js'],
+['IV · Mécanique','Chaque mini-jeu est un vrai jeu à deux joueurs',[['y',[['Joueurs','L’enfant contre un personnage. Les deux choisissent <b>en même temps</b>, sans voir le choix de l’autre.'],['Stratégies','De 2 à 4 choix par jeu : pierre, feuille ou ciseaux ; prendre ou laisser ; attendre ou passer devant ; avouer ou mentir…'],['Gains','Une matrice <b>pay[i][j] = [gain de l’enfant, gain du personnage]</b> pour chaque couple de choix. Somme nulle pour Noé et Karim.'],['Personnages','Chaque client suit une stratégie fixe que l’enfant peut découvrir : Lina devine ta main préférée, Yanis fait donnant-donnant, Marc cède si tu as pris la fois d’avant, Sonia lance une vraie pièce.'],['Score','Les points ne comptent qu’à la première partie. Rejouer sert à s’entraîner. Le total décide du panier gratuit.']]]],'Les stratégies sont déterministes, sauf la pièce de Sonia : c’est voulu, l’enfant peut les comprendre en observant, et c’est la leçon.','js/minigames/gamesData.js · js/npc/npcStrategies.js'],
+['V · Pensé pour 6 ans','Tout ce qu’on a fait pour qu’un petit enfant puisse jouer',[['c',['Phrases courtes, une idée par bulle','L’enfant pose ses questions au personnage','Des choix en images : mains, tartes, camions','Résultat immédiat : « Bravo ! » ou « Oh non ! »','Un son pour chaque action','La leçon en mots d’enfant','Des exemples de la vraie vie à la fin','Clavier, souris ou écran tactile']]],'Le vocabulaire technique est sorti des dialogues. Le terme exact reste écrit en petit sous la leçon, pour l’adulte qui accompagne.','js/dialogue/dialogueData.js'],
+['VI · Conclusion','Ce que l’enfant emporte dans la vraie vie',[['l',['<b>Ne pas toujours faire pareil</b> quand quelqu’un essaie de te deviner','<b>Partager</b> pour que personne ne perde rien','<b>Chacun son tour</b> : c’est mieux pour tout le monde','<b>Dire la vérité</b>, même quand c’est difficile']],['p',['<b>Les 3 questions magiques :</b>','Qu’est-ce que l’autre veut ?','Et si on fait pareil ?','Tout le monde est content ?']],['f',['<b>Et après ?</b>','Tester avec des enfants','Version en arabe','Mode enseignant']]],'Les trois questions magiques sont le vrai résultat : une façon de réfléchir qu’un enfant peut réutiliser à la récré. Les pistes sont nos prochaines étapes.','js/ui/recap.js']
+];
+var Rn={p:a=>'<div class=pl>'+a.map(x=>'<span>'+x+'</span>').join('')+'</div>',l:a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>',c:a=>'<div class=ch>'+a.map((x,i)=>'<div style="--k:'+i+'"><i></i>'+x+'</div>').join('')+'</div>',f:a=>'<div class=fl>'+a.map(x=>'<span>'+x+'</span>').join('<em>➜</em>')+'</div>',y:a=>'<div class=y><div class=tb>'+a.map((x,i)=>'<button'+(i?'':' class=on')+'>'+x[0]+'</button>').join('')+'</div><div class=dt>'+a.map((x,i)=>'<div'+(i?' hidden':'')+'>'+x[1]+'</div>').join('')+'</div></div>',b:a=>'<div class=bs>'+a.map(x=>'<div><code>'+x[0]+'</code><i style="--w:'+x[1]+'%"></i><small>'+x[2]+'</small></div>').join('')+'</div>',t:a=>'<div class=tw><table><tr>'+a[0].map(x=>'<th>'+x+'</th>').join('')+'</tr>'+a.slice(1).map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div>',k:a=>'<pre>'+a+'</pre>'};
+// Spiky comic burst (POW! balloon) as an SVG polygon.
+function burst(n,rx,ry,deep,fill,seed){var p=[],s=seed||1;for(var i=0;i<n*2;i++){s=(s*9301+49297)%233280;var a=i/(n*2)*Math.PI*2,k=i%2?1-deep*(.75+.5*s/233280):1;p.push((50+Math.cos(a)*rx*k).toFixed(1)+','+(50+Math.sin(a)*ry*k).toFixed(1))}return'<polygon points="'+p.join(' ')+'" fill="'+fill+'" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/>'}
+var HT='<pattern id=ht width=2.4 height=2.4 patternUnits=userSpaceOnUse><circle cx=1.2 cy=1.2 r=.55 fill="#fff" opacity=".55"/></pattern>';
+var TB='<svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs>'+HT+'</defs>'+burst(18,50,50,.32,'#e8261e',3)+burst(18,50,50,.32,'url(#ht)',3)+burst(14,40,38,.22,'#ffd21f',7)+burst(14,40,38,.22,'url(#ht)',7)+'</svg>';
+var COLS=['#e8261e','#ffc21a','#2ec4e6','#7cc142','#f05fa6','#f7941d','#b04fd8','#1fa3ff','#e8261e','#7cc142'];
+var tr=document.getElementById('tr'),N=D.length+1,H='<section class="s t"><div class="p"><span class="e">USTHB · Master 2 Informatique visuelle</span><div class="burst">'+TB+'<h1>La Supérette de Hmiza !<span>Un jeu pour apprendre aux enfants à bien choisir avec les autres</span></h1></div><div class="names"><span>El Hadjen Hamza Hocine</span><span>Djebara Nadjib</span><span>Aliche Zakaria</span></div><div class="pl"><span>Théorie des jeux pour les 6 ans</span><span>Jeu web en HTML · CSS · JS</span><span>2026–2027</span></div></div></section>';
+D.forEach(function(d,i){var b=d[2];if(!Array.isArray(b[0]))b=[];H+='<section class="s"><div class="p"><span class="e">'+d[0]+'</span><h2><b>'+d[1]+'</b></h2>'+b.map(function(x){return Rn[x[0]](x[1])}).join('')+'<div class="nt">'+d[3]+'</div></div></section>'});
+tr.innerHTML=H;
+// Floating comic stickers, moved by the scroll position like the shapes of the original deck.
+var STAR='<svg viewBox="0 0 100 100"><polygon points="50,4 62,36 96,38 69,59 79,93 50,73 21,93 31,59 4,38 38,36" fill="#ffd21f" stroke="#111" stroke-width="5" stroke-linejoin="round"/></svg>';
+var BOLT='<svg viewBox="0 0 100 120"><polygon points="58,2 12,66 44,66 30,118 88,44 56,44 74,2" fill="#fff" stroke="#111" stroke-width="6" stroke-linejoin="round"/></svg>';
+var POW='<svg viewBox="0 0 100 100" style="overflow:visible">'+burst(13,48,44,.3,'#fff',5)+burst(11,36,32,.22,'#ffd21f',9)+'<text x="50" y="58" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="24" fill="#e8261e" stroke="#111" stroke-width="1.2" transform="rotate(-10 50 50)">POW !</text></svg>';
+var o1=document.getElementById('o1'),o2=document.getElementById('o2'),o3=document.getElementById('o3'),o4=document.getElementById('o4'),bg=document.getElementById('bg');
+o1.innerHTML=POW;o2.innerHTML=STAR;o3.innerHTML=BOLT;o4.innerHTML=STAR;
+var S=[].slice.call(tr.children),ix=0,ct=document.getElementById('ct'),pv=document.getElementById('pv'),nx=document.getElementById('nx'),nb=document.getElementById('nb'),pg=document.getElementById('pg');
+S.forEach(function(s){[].forEach.call(s.querySelector('.p').children,function(c,k){c.style.setProperty('--i',k)})});
+function z(n){return(n<10?'0':'')+n}
+function go(i){tr.scrollTo({left:Math.max(0,Math.min(N-1,i))*tr.clientWidth,behavior:'smooth'})}
+function up(){var w=tr.clientWidth||1,p=tr.scrollLeft/w;ix=Math.round(p);ct.textContent=z(ix+1)+' / '+N;pv.disabled=!ix;nx.disabled=ix==N-1;pg.style.transform='scaleX('+p/(N-1)+')';
+document.body.style.setProperty('--c',COLS[ix%COLS.length]);bg.style.transform='rotate('+p*9+'deg)';
+o1.style.transform='translate('+Math.sin(p*.9)*5+'vmin,'+(-Math.abs(Math.sin(p*.6))*4)+'vmin) rotate('+(-8+Math.sin(p)*14)+'deg)';o2.style.transform='translate('+(-p*8)+'vmin,'+Math.cos(p)*5+'vmin) rotate('+(-p*35)+'deg)';
+o3.style.transform='translate('+Math.sin(p*.8)*6+'vmin,'+p*3+'vmin) rotate('+(p*18)+'deg)';o4.style.transform='translate('+(-p*4)+'vmin,'+(-Math.sin(p)*6)+'vmin) rotate('+(p*50)+'deg) scale('+(1+.15*Math.sin(p*2))+')';
+S.forEach(function(s,k){s.classList.toggle('on',k==ix);s.inert=k!=ix})}
+tr.addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up();
+pv.onclick=function(){go(ix-1)};nx.onclick=function(){go(ix+1)};
+function tn(){nb.setAttribute('aria-pressed',document.body.classList.toggle('n'))}nb.onclick=tn;
+tr.addEventListener('click',function(e){var b=e.target.closest('.tb button');if(!b)return;var y=b.closest('.y'),bs=[].slice.call(y.querySelectorAll('.tb button')),d=y.querySelectorAll('.dt>div'),k=bs.indexOf(b);bs.forEach(function(x,j){x.classList.toggle('on',j==k);d[j].hidden=j!=k})});
+document.addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey)return;var k=e.key;if(k=='ArrowRight'||k=='PageDown'){e.preventDefault();go(ix+1)}else if(k=='ArrowLeft'||k=='PageUp'){e.preventDefault();go(ix-1)}else if(k=='n'||k=='N')tn()});
+</script></body></html>

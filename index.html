@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Supérette de Hmiza</title>
+<link rel="stylesheet" href="src/css/main.css">
+<link rel="stylesheet" href="src/css/environment.css">
+<link rel="stylesheet" href="src/css/characters.css">
+<link rel="stylesheet" href="src/css/dialogue.css">
+<link rel="stylesheet" href="src/css/minigames.css">
+<link rel="stylesheet" href="src/css/animations.css">
+<link rel="stylesheet" href="src/css/theme.css">
+<link rel="stylesheet" href="src/css/extras.css">
+</head>
+<body>
+<div id="game">
+  <div id="world"></div>
+  <div id="hud"></div>
+  <div id="next"></div>
+  <div id="pad"><button id="pl" type="button" aria-label="Aller à gauche">&#9664;</button><button id="pr" type="button" aria-label="Aller à droite">&#9654;</button></div>
+  <section id="speech" hidden><strong id="speech-name"></strong><p id="speech-text"></p><div id="choices"></div></section>
+  <section id="mini" hidden></section>
+  <section id="title"><h1>La Supérette de Hmiza</h1><p>Fais le tour des rayons, rencontre les clients et le personnel, et gagne un panier gratuit.</p><button id="enter" type="button">Entrer dans le magasin</button></section>
+  <section id="final" hidden></section>
+  <div id="snd"><button id="mus" type="button">♪ Musique</button></div>
+</div>
+<script type="module" src="src/js/main.js"></script>
+</body>
+</html>
